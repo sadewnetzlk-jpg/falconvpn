@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FALCON VPN LK ADMIN | Owner Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07070b;
+      --bg-card: #11111a;
+      --bg-inner: #0b0b12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-red: rgba(255, 30, 39, 0.45);
+      --red-primary: #ff1e27;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    #login-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 30, 39, 0.14), transparent 65%);
+    }
+
+    .login-card {
+      background: #12121b;
+      border: 1px solid rgba(255, 30, 39, 0.42);
+      border-radius: 24px;
+      padding: 32px 22px 26px;
+      width: 100%;
+      max-width: 410px;
+      text-align: center;
+      box-shadow: 0 0 45px rgba(255, 30, 39, 0.16), 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .login-emblem {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      background: rgba(255, 30, 39, 0.12);
+      border: 1px solid rgba(255, 30, 39, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(255, 30, 39, 0.25);
+    }
+
+    .login-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.38rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .login-title span { color: var(--red-primary); }
+
+    .login-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    .login-label {
+      display: block;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f3f4f6;
+      margin-bottom: 8px;
+    }
+
+    .login-input {
+      width: 100%;
+      background: #0a0a10;
+      border: 1.5px solid rgba(255, 30, 39, 0.55);
+      border-radius: 13px;
+      padding: 13px 14px;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 18px;
+      box-shadow: 0 0 15px rgba(255, 30, 39, 0.12);
+    }
+
+    .login-input:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 20px rgba(255, 30, 39, 0.28);
+    }
+
+    .btn-unlock {
+      width: 100%;
+      background: linear-gradient(135deg, #ff1e27, #d60f17);
+      border: none;
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(255, 30, 39, 0.42);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-unlock:hover { transform: translateY(-2px); }
+
+    .back-link-wrap {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover { color: #fff; }
+
+    header {
+      background: rgba(11, 11, 17, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-bolt-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 30, 39, 0.14);
+      border: 1px solid rgba(255, 30, 39, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .header-title-text {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.98rem;
+      letter-spacing: 0.3px;
+    }
+
+    .header-title-text span { color: var(--red-primary); }
+
+    .admin-red-pill {
+      background: var(--red-primary);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .sync-status-line {
+      font-size: 0.72rem;
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .btn-lock {
+      background: #181822;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-lock:hover { border-color: var(--red-primary); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    }
+
+    .stat-card {
+      background: #0e0e16;
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .stat-card.gold { border: 1px solid rgba(245, 158, 11, 0.32); }
+    .stat-card.green { border: 1px solid rgba(16, 185, 129, 0.32); }
+    .stat-card.blue { border: 1px solid rgba(59, 130, 246, 0.32); }
+    .stat-card.red { border: 1px solid rgba(255, 30, 39, 0.32); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .nav-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-grid-2x2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .nav-tile-btn {
+      background: #13131d;
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      border-radius: 15px;
+      padding: 14px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      line-height: 1.3;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tile-btn.active {
+      background: linear-gradient(135deg, #ff1e27, #d60f17);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 30, 39, 0.35);
+    }
+
+    .count-circle {
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      flex-shrink: 0;
+    }
+
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: #161622;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: #252534;
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .order-card {
+      background: #11111a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .order-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .net-tag {
+      background: #1b1b28;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pkg-red-tag {
+      background: rgba(255, 30, 39, 0.15);
+      border: 1px solid rgba(255, 30, 39, 0.35);
+      color: #ff6b72;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .order-time {
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .chip-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .chip-approved {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .chip-rejected {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .order-main-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .order-main-title span { color: #34d399; }
+
+    .order-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .receipt-thumb-card {
+      width: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #08080c;
+      margin-bottom: 14px;
+      cursor: zoom-in;
+    }
+
+    .receipt-thumb-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .receipt-view-lbl {
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px;
+    }
+
+    .vless-active-box {
+      background: #071915;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .vless-box-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #34d399;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .vless-code-text {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy-green {
+      width: 100%;
+      background: #059669;
+      border: none;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-green-full {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-override {
+      background: #1b1b26;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reject {
+      background: #2b1216;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-wa-user {
+      width: 100%;
+      margin-top: 10px;
+      background: #132a21;
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      color: #34d399;
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-input:focus { border-color: var(--red-primary); }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .rule-card { grid-template-columns: 2fr 1fr 2fr; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #14141f;
+      border: 1px solid var(--border-red);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    #img-modal img { max-width: 95%; max-height: 90vh; border-radius: 12px; }
+
+    #top-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #171722;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 9999;
+      display: none;
+      width: 92%;
+      max-width: 460px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-toast"></div>
+
+  <div id="img-modal" class="modal-backdrop" onclick="this.classList.remove('open')">
+    <img id="zoomed-receipt" src="" alt="Full Receipt" />
+  </div>
+
+  <div id="override-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom:6px; font-size:1.05rem;">✏️ Manual Config Override</h3>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+        3X-UI Panel එකෙන් සාදාගත් VLESS Link එක මෙතැන Paste කර පාරිභෝගිකයාට යවන්න.
+      </p>
+      <textarea id="override-link-input" class="form-input" rows="4" placeholder="vless://..." style="font-family:monospace; font-size:0.8rem; margin-bottom:12px;"></textarea>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-green-full" onclick="saveManualOverride()">✅ Save &amp; Send</button>
+        <button type="button" class="btn-override" onclick="document.getElementById('override-modal').classList.remove('open')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="login-gate">
+    <div class="login-card">
+      <div class="login-emblem">
+        <img src="logo.jpg" alt="FALCON VPN LK" width="46" height="46" style="border-radius: 12px; object-fit: cover;" />
+      </div>
+
+      <div class="login-title">FALCON <span>VPN</span> LK ADMIN</div>
+      <div class="login-sub">Owner Control Panel • 3X-UI &amp; Receipt Verification</div>
+
+      <label class="login-label" for="admin-pass-input">Admin Password</label>
+      <input type="password" id="admin-pass-input" class="login-input" placeholder="••••••••" onkeyup="if(event.key==='Enter') checkAdminLogin()" />
+
+      <button type="button" class="btn-unlock" onclick="checkAdminLogin()">
+        🔐 Unlock Admin Dashboard
+      </button>
+
+      <div class="back-link-wrap">
+        <a href="index.html" class="back-link">← Back to Customer Website</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-app" style="display:none;">
+    <header>
+      <div class="container header-inner">
+        <div class="header-brand-left">
+          <div class="header-bolt-box">⚡</div>
+          <div>
+            <div class="header-title-row">
+              <div class="header-title-text">FALCON <span>VPN</span> LK</div>
+              <span class="admin-red-pill">ADMIN</span>
+            </div>
+            <div class="sync-status-line">
+              <span class="sync-dot"></span>
+              <span>Firebase + 3X-UI Bridge Live</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-lock" onclick="adminLogout()">Lock Panel</button>
+      </div>
+    </header>
+
+    <main class="container" style="padding-bottom:65px;">
+      <div class="stats-grid">
+        <div class="stat-card gold">
+          <div class="stat-label">Pending Receipts</div>
+          <div class="stat-val" style="color:#fbbf24;" id="stat-pending">0</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Active / Approved</div>
+          <div class="stat-val" style="color:#10b981;" id="stat-approved">0</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Registered Users</div>
+          <div class="stat-val" style="color:#60a5fa;" id="stat-users">0</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-val" style="color:#ffffff;" id="stat-total-orders">0</div>
+        </div>
+      </div>
+
+      <div class="nav-grid-2x2">
+        <button type="button" class="nav-tile-btn active" onclick="switchTab('orders', this)">
+          <span>🧾 Orders &amp; Receipts</span>
+          <span class="count-circle" id="badge-pending-count">0</span>
+        </button>
+        <button type="button" class="nav-tile-btn" onclick="switchTab('rules', this)">
+          <span>🎛️ Package Inbound &amp; SNI</span>
+        </button>
+        <button type="button" class="nav-tile-btn" onclick="switchTab('settings', this)">
+          <span>⚙️ 3X-UI Server Settings</span>
+        </button>
+        <button type="button" class="nav-tile-btn" onclick="switchTab('users', this)">
+          <span>👥 Registered Users</span>
+        </button>
+      </div>
+
+      <section id="tab-orders" class="panel-section active">
+        <h2 class="section-heading">Customer Orders &amp; Payment Receipts</h2>
+
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" onclick="setOrderFilter('All', this)">All</button>
+          <button type="button" class="pill-btn" onclick="setOrderFilter('Pending', this)">Pending</button>
+          <button type="button" class="pill-btn" onclick="setOrderFilter('Approved', this)">Approved</button>
+        </div>
+
+        <div id="admin-orders-list">
+          <div style="text-align:center; padding:30px; color:var(--text-muted);">Loading orders from Firebase...</div>
+        </div>
+      </section>
+
+      <section id="tab-rules" class="panel-section">
+        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:16px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.02rem;">පැකේජ අනුව Inbound ID සහ SNI / Host සැකසුම්</h3>
+              <p style="font-size:0.78rem; color:var(--text-muted);">SNI හිස්ව තැබිය යුතු පැකේජ සඳහා SNI කොටුව හිස්ව තබන්න.</p>
+            </div>
+            <button type="button" class="btn-green-full" style="width:auto; padding:10px 16px;" onclick="savePackageRules()">💾 Save All Package Rules</button>
+          </div>
+          <div id="rules-editor-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="panel-section">
+        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:16px; padding:18px; max-width:640px;">
+          <h3 style="margin-bottom:14px; font-size:1.05rem;">3X-UI Bridge &amp; Inbound Port/Path Settings</h3>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">3X-UI API Bridge URL</label>
+            <input type="text" id="cfg-url" class="form-input" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-bottom:12px;">
+            <div>
+              <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">3X-UI Username</label>
+              <input type="text" id="cfg-user" class="form-input" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">3X-UI Password</label>
+              <input type="password" id="cfg-pass" class="form-input" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-bottom:12px;">
+            <div>
+              <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Server Domain / IP</label>
+              <input type="text" id="cfg-domain" class="form-input" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Inbound Port (e.g. 443)</label>
+              <input type="number" id="cfg-inb-port" class="form-input" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">WebSocket Path (e.g. /)</label>
+            <input type="text" id="cfg-ws-path" class="form-input" />
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Admin Panel Login Password</label>
+            <input type="text" id="cfg-admin-pass" class="form-input" />
+          </div>
+
+          <button type="button" class="btn-unlock" onclick="saveServerSettings()">💾 Save Server Settings</button>
+        </div>
+      </section>
+
+      <section id="tab-users" class="panel-section">
+        <h2 class="section-heading">Registered WhatsApp Users</h2>
+        <div id="admin-users-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4vTeAsba1iFSuVHWbIOWSMn61SYDC9Is",
+      authDomain: "zero-ping-vpn.firebaseapp.com",
+      projectId: "zero-ping-vpn",
+      storageBucket: "zero-ping-vpn.firebasestorage.app",
+      messagingSenderId: "559138681667",
+      appId: "1:559138681667:web:105fa3166b61b09f3e75f6",
+      measurementId: "G-WVJHP81WZG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const BRIDGE_ENDPOINT = "/.netlify/functions/bridge";
+
+    let serverConfig = {
+      panelUrl: BRIDGE_ENDPOINT,
+      username: "",
+      password: "",
+      serverDomain: "vpn.sauronzznet.dpdns.org",
+      inboundPort: 443,
+      wsPath: "/",
+      adminPassword: ""
+    };
+
+    let packageRules = {
+      "Dialog Zoom (Router)": { inboundId: 1, sni: "aka.ms" },
+      "Dialog SIM 224/724": { inboundId: 2, sni: "" },
+      "Dialog TikTok": { inboundId: 1, sni: "tiktok.com" },
+      "Dialog 197/547 Social": { inboundId: 3, sni: "" },
+      "Airtel Zoom": { inboundId: 4, sni: "zoom.us" },
+      "Airtel TikTok": { inboundId: 1, sni: "tiktok.com" },
+      "Airtel 260 YT": { inboundId: 1, sni: "youtube.com" },
+      "Airtel 135": { inboundId: 1, sni: "zoom.ua" },
+      "Hutch Zoom": { inboundId: 4, sni: "support.zoom.us" },
+      "SLT ZOOM (Fiber/4G)": { inboundId: 1, sni: "zoom.com" },
+      "SLT Unlimited / Normal": { inboundId: 1, sni: "zoom.com" },
+      "Mobitel 222 Zoom (ALL IP)": { inboundId: 5, sni: "news.zoom.us" }
+    };
+
+    let allOrders = [];
+    let allUsers = [];
+    let currentFilter = "All";
+    let overrideTargetId = null;
+
+    window.showToast = function(msg) {
+      const t = document.getElementById("top-toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 6000);
+    };
+
+    window.copyAdminText = function(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("📋 VLESS Config Link Copied!");
+      }).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("📋 VLESS Config Link Copied!");
+      });
+    };
+
+    window.zoomReceipt = function(src) {
+      document.getElementById("zoomed-receipt").src = src;
+      document.getElementById("img-modal").classList.add("open");
+    };
+
+    window.switchTab = function(tabName, btn) {
+      document.querySelectorAll(".nav-tile-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+    };
+
+    window.setOrderFilter = function(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAdminOrders();
+    };
+
+    window.openOverrideModal = function(orderId) {
+      overrideTargetId = orderId;
+      const ord = allOrders.find(o => o.id === orderId);
+      document.getElementById("override-link-input").value = (ord && ord.configLink) ? ord.configLink : "";
+      document.getElementById("override-modal").classList.add("open");
+    };
+
+    window.saveManualOverride = async function() {
+      if (!overrideTargetId) return;
+      const link = document.getElementById("override-link-input").value.trim();
+      if (!link) {
+        showToast("❌ කරුණාකර Config Link එක ඇතුළත් කරන්න!");
+        return;
+      }
+      const expiryDateStr = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+      await updateDoc(doc(db, "orders", overrideTargetId), {
+        status: "Approved",
+        configLink: link,
+        expiryDate: expiryDateStr,
+        approvedAt: new Date().toISOString()
+      });
+      document.getElementById("override-modal").classList.remove("open");
+      showToast("✅ Manual Config Link Saved & Sent to Customer!");
+    };
+
+    async function loadAdminSettings() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "xui_config"));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.serverConfig) {
+            serverConfig = { ...serverConfig, ...data.serverConfig };
+          }
+          if (data.packageRules) packageRules = { ...packageRules, ...data.packageRules };
+        }
+      } catch (e) {
+        console.warn("Using default settings:", e);
+      }
+
+      // Ensure bridge URL is used if old panelUrl didn't have /api-bridge
+      if (!serverConfig.panelUrl || !serverConfig.panelUrl.includes("/api-bridge")) {
+        serverConfig.panelUrl = BRIDGE_ENDPOINT;
+      }
+
+      document.getElementById("cfg-url").value = serverConfig.panelUrl;
+      document.getElementById("cfg-user").value = serverConfig.username;
+      document.getElementById("cfg-pass").value = serverConfig.password;
+      document.getElementById("cfg-domain").value = serverConfig.serverDomain;
+      document.getElementById("cfg-inb-port").value = serverConfig.inboundPort || 443;
+      document.getElementById("cfg-ws-path").value = serverConfig.wsPath || "/";
+      document.getElementById("cfg-admin-pass").value = serverConfig.adminPassword;
+      renderRulesEditor();
+    }
+
+    window.checkAdminLogin = async function() {
+      await loadAdminSettings();
+      const entered = document.getElementById("admin-pass-input").value.trim();
+      if (!serverConfig.adminPassword) {
+        showToast("❌ Admin Password එකක් Firestore settings/xui_config හි set කර නැත!");
+        return;
+      }
+      if (entered === serverConfig.adminPassword) {
+        sessionStorage.setItem("zp_admin_auth", "1");
+        document.getElementById("login-gate").style.display = "none";
+        document.getElementById("admin-app").style.display = "block";
+        startRealtimeListeners();
+      } else {
+        showToast("❌ Admin Password වැරදියි!");
+      }
+    };
+
+    window.adminLogout = function() {
+      sessionStorage.removeItem("zp_admin_auth");
+      location.reload();
+    };
+
+    function renderRulesEditor() {
+      const container = document.getElementById("rules-editor-list");
+      container.innerHTML = Object.keys(packageRules).map((pkgName, idx) => {
+        const r = packageRules[pkgName];
+        return `
+          <div class="rule-card">
+            <div style="font-weight:700; font-size:0.9rem;">${pkgName}</div>
+            <div>
+              <label style="font-size:0.72rem; color:var(--text-muted); display:block;">Inbound ID</label>
+              <input type="number" class="form-input" id="rule-inb-${idx}" value="${r.inboundId}" />
+            </div>
+            <div>
+              <label style="font-size:0.72rem; color:var(--text-muted); display:block;">SNI / Host (හිස්ව තැබිය හැක)</label>
+              <input type="text" class="form-input" id="rule-sni-${idx}" value="${r.sni || ''}" placeholder="(Empty)" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.savePackageRules = async function() {
+      const keys = Object.keys(packageRules);
+      keys.forEach((pkgName, idx) => {
+        const inb = parseInt(document.getElementById(`rule-inb-${idx}`).value) || 1;
+        const sni = document.getElementById(`rule-sni-${idx}`).value.trim();
+        packageRules[pkgName] = { inboundId: inb, sni };
+      });
+
+      try {
+        await setDoc(doc(db, "settings", "xui_config"), { serverConfig, packageRules }, { merge: true });
+        showToast("✅ සියලුම Package Inbound & SNI Rules Save විය!");
+      } catch (e) {
+        showToast("❌ Save කිරීමේ දෝෂයකි.");
+      }
+    };
+
+    window.saveServerSettings = async function() {
+      serverConfig.panelUrl = document.getElementById("cfg-url").value.trim().replace(/\/+$/, "") || BRIDGE_ENDPOINT;
+      serverConfig.username = document.getElementById("cfg-user").value.trim();
+      serverConfig.password = document.getElementById("cfg-pass").value.trim();
+      serverConfig.serverDomain = document.getElementById("cfg-domain").value.trim();
+      serverConfig.inboundPort = parseInt(document.getElementById("cfg-inb-port").value) || 443;
+      serverConfig.wsPath = document.getElementById("cfg-ws-path").value.trim() || "/";
+      serverConfig.adminPassword = document.getElementById("cfg-admin-pass").value.trim();
+
+      try {
+        await setDoc(doc(db, "settings", "xui_config"), { serverConfig, packageRules }, { merge: true });
+        showToast("✅ 3X-UI Bridge Settings Save විය!");
+      } catch (e) {
+        showToast("❌ Save කිරීමේ දෝෂයකි.");
+      }
+    };
+
+    function generateUUID() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    window.approveOrder = async function(orderId) {
+      const ord = allOrders.find(o => o.id === orderId);
+      if (!ord) return;
+
+      const btn = document.getElementById("btn-app-" + orderId);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ Adding Client to 3X-UI...";
+      }
+
+      const rule = packageRules[ord.packageName] || { inboundId: 1, sni: "" };
+      const uuid = generateUUID();
+      const rawClientName = (ord.clientName || ord.phone || "User").trim();
+      const cleanEmailTag = rawClientName.replace(/[^a-zA-Z0-9_-]/g, "_") + "_" + Date.now().toString().slice(-4);
+      const expiryTimeMs = Date.now() + (30 * 24 * 60 * 60 * 1000);
+      const expiryDateStr = new Date(expiryTimeMs).toISOString().split("T")[0];
+
+      let totalBytes = 0;
+      if (ord.dataPlan === "100GB") totalBytes = 100 * 1024 * 1024 * 1024;
+      else if (ord.dataPlan === "200GB") totalBytes = 200 * 1024 * 1024 * 1024;
+      else if (ord.dataPlan === "300GB") totalBytes = 300 * 1024 * 1024 * 1024;
+
+      let apiStatusMsg = "";
+      let apiSuccess = false;
+
+      try {
+        const bridgeUrl = BRIDGE_ENDPOINT;
+
+        const bridgePayload = {
+          username: serverConfig.username,
+          password: serverConfig.password,
+          inboundId: Number(rule.inboundId),
+          client: {
+            id: uuid,
+            flow: "",
+            email: cleanEmailTag,
+            limitIp: 2,
+            totalGB: totalBytes,
+            expiryTime: expiryTimeMs,
+            enable: true,
+            tgId: "",
+            subId: uuid.slice(0, 8),
+            reset: 0
+          }
+        };
+
+        const res = await fetch(bridgeUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bridgePayload)
+        });
+
+        const resData = await res.json().catch(() => ({}));
+        if (res.ok && resData.success) {
+          apiSuccess = true;
+          apiStatusMsg = `✅ 3X-UI Inbound #${rule.inboundId} තුළට (${rawClientName}) ස්වයංක්‍රීයව Add වී Link එක යැව්වා!`;
+        } else {
+          apiStatusMsg = `⚠️ 3X-UI Bridge Response: ${resData.msg || 'Check Inbound #' + rule.inboundId + ' or 3X-UI Login'}`;
+        }
+      } catch (apiErr) {
+        console.error("Bridge Error:", apiErr);
+        apiStatusMsg = `⚠️ Bridge Connection Error: ${apiErr.message}`;
+      }
+
+      const inbPort = serverConfig.inboundPort || 443;
+      const wsPathEncoded = encodeURIComponent(serverConfig.wsPath || "/");
+      const sniParam = rule.sni ? `&sni=${encodeURIComponent(rule.sni)}&host=${encodeURIComponent(rule.sni)}` : "";
+      const remarkLabel = `ZeroPing-${rawClientName}`;
+      const vlessLink = `vless://${uuid}@${serverConfig.serverDomain}:${inbPort}?type=ws&security=tls&path=${wsPathEncoded}${sniParam}#${encodeURIComponent(remarkLabel)}`;
+
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          status: "Approved",
+          configLink: vlessLink,
+          clientEmail: cleanEmailTag,
+          inboundId: rule.inboundId,
+          sniUsed: rule.sni || "(None)",
+          expiryDate: expiryDateStr,
+          usedGB: 0,
+          approvedAt: new Date().toISOString()
+        });
+
+        showToast(apiSuccess ? apiStatusMsg : `${apiStatusMsg} (Link sent to customer)`);
+      } catch (err) {
+        console.error(err);
+        showToast("❌ Firestore Update දෝෂයකි.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "⚡ Approve & Auto-Generate 3X-UI Config";
+        }
+      }
+    };
+
+    window.rejectOrder = async function(orderId) {
+      if (!confirm("මෙම ඇණවුම Reject කිරීමට අවශ්‍යද?")) return;
+      await updateDoc(doc(db, "orders", orderId), { status: "Rejected" });
+      showToast("Order Rejected.");
+    };
+
+    function startRealtimeListeners() {
+      onSnapshot(collection(db, "orders"), (snap) => {
+        allOrders = [];
+        snap.forEach(d => allOrders.push({ id: d.id, ...d.data() }));
+        allOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        renderAdminOrders();
+      });
+
+      onSnapshot(collection(db, "users"), (snap) => {
+        allUsers = [];
+        snap.forEach(d => allUsers.push(d.data()));
+        document.getElementById("stat-users").textContent = allUsers.length;
+        renderAdminUsers();
+      });
+    }
+
+    function renderAdminOrders() {
+      const pending = allOrders.filter(o => o.status === "Pending").length;
+      const approved = allOrders.filter(o => o.status === "Approved").length;
+
+      document.getElementById("stat-pending").textContent = pending;
+      document.getElementById("stat-approved").textContent = approved;
+      document.getElementById("stat-total-orders").textContent = allOrders.length;
+      document.getElementById("badge-pending-count").textContent = pending;
+
+      const filtered = currentFilter === "All"
+        ? allOrders
+        : allOrders.filter(o => o.status === currentFilter);
+
+      const container = document.getElementById("admin-orders-list");
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">මෙම කොටසේ ඇණවුම් කිසිවක් නොමැත.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ord => {
+        const chipClass = ord.status === "Approved" ? "chip-approved" : (ord.status === "Rejected" ? "chip-rejected" : "chip-pending");
+        const chipLabel = ord.status === "Approved" ? "✓ Approved" : (ord.status === "Rejected" ? "✕ Rejected" : "⏳ Pending Receipt");
+        const rule = packageRules[ord.packageName] || { inboundId: 1, sni: "" };
+        const netName = ord.network || "Network";
+        const pkgName = ord.packageName || "Package";
+        const displayPhone = ord.phone || ord.whatsapp || "N/A";
+        const displayClient = ord.clientName || "User";
+        const waNum = displayPhone.replace(/[^0-9]/g, "").replace(/^0/, "94");
+        const safeCfg = (ord.configLink || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+        return `
+          <div class="order-card">
+            <div class="order-tags-row">
+              <span class="net-tag">${netName}</span>
+              <span class="pkg-red-tag">${pkgName}</span>
+            </div>
+
+            <div class="order-time">${ord.createdAt || ''}</div>
+
+            <div>
+              <span class="status-chip ${chipClass}">${chipLabel}</span>
+            </div>
+
+            <div class="order-main-title">
+              ${pkgName} — <span>${ord.dataPlan || ''} (${ord.price || 0})</span>
+            </div>
+
+            <div class="order-meta-list">
+              <div>📱 WhatsApp: <strong>${displayPhone}</strong> (${displayClient})</div>
+              <div>💳 Method: <strong>Bank / eZ Cash Slip</strong></div>
+              <div>🎛️ Target Rule: <strong style="color:#fbbf24;">Inbound #${rule.inboundId} | SNI: ${rule.sni || 'None'}</strong></div>
+            </div>
+
+            ${ord.receiptImage ? `
+              <div class="receipt-thumb-card" onclick="zoomReceipt('${ord.receiptImage}')">
+                <img src="${ord.receiptImage}" alt="Receipt" />
+                <div class="receipt-view-lbl">🔍 View</div>
+              </div>
+            ` : ''}
+
+            ${ord.configLink ? `
+              <div class="vless-active-box">
+                <div class="vless-box-label">ACTIVE VLESS CONFIG LINK (INBOUND #${ord.inboundId || rule.inboundId})</div>
+                <div class="vless-code-text">${ord.configLink}</div>
+                <button type="button" class="btn-copy-green" onclick="copyAdminText('${safeCfg}')">📋 Copy</button>
+              </div>
+            ` : ''}
+
+            <button type="button" id="btn-app-${ord.id}" class="btn-green-full" onclick="approveOrder('${ord.id}')">
+              ⚡ Approve &amp; Auto-Generate 3X-UI Config
+            </button>
+
+            <div class="secondary-row">
+              <button type="button" class="btn-override" onclick="openOverrideModal('${ord.id}')">
+                ✏️ Manual Config Override
+              </button>
+              <button type="button" class="btn-reject" onclick="rejectOrder('${ord.id}')">
+                ✕ Reject
+              </button>
+            </div>
+
+            <a href="https://wa.me/${waNum}" target="_blank" rel="noopener" class="btn-wa-user">
+              💬 WhatsApp User
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminUsers() {
+      const container = document.getElementById("admin-users-list");
+      if (!allUsers.length) {
+        container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">තවමත් පරිශීලකයින් ලියාපදිංචි වී නොමැත.</div>`;
+        return;
+      }
+
+      container.innerHTML = allUsers.map(u => {
+        const ph = u.phone || u.whatsapp || "";
+        return `
+          <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:14px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>📱 ${ph}</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">PIN: ${u.pin || '-'} | Joined: ${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '-'}</div>
+            </div>
+            <a href="https://wa.me/${ph.replace(/^0/, '94')}" target="_blank" class="btn-lock" style="text-decoration:none;">💬 WhatsApp</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    if (sessionStorage.getItem("zp_admin_auth") === "1") {
+      loadAdminSettings().then(() => {
+        document.getElementById("login-gate").style.display = "none";
+        document.getElementById("admin-app").style.display = "block";
+        startRealtimeListeners();
+      });
+    }
+  </script>
+</body>
+</html>
