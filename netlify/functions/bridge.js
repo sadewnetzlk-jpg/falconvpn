@@ -18,8 +18,9 @@ export async function handler(event) {
   }
 
   try {
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
     const body = JSON.parse(event.body || "{}");
-    const baseUrl = process.env.XUI_BASE_URL || "https://vpn.sauronzznet.dpdns.org:2054/tZut2rTziDmxqRShCd";
+    const baseUrl = process.env.XUI_BASE_URL || "https://172.237.80.83:2054/tZut2rTziDmxqRShCd";
     const username = process.env.XUI_USERNAME || body.username;
     const password = process.env.XUI_PASSWORD || body.password;
 
